@@ -1,12 +1,9 @@
-import FontAwesome from "@expo/vector-icons/FontAwesome";
 import {
   DarkTheme,
   DefaultTheme,
   ThemeProvider,
 } from "@react-navigation/native";
-import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
-import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { useColorScheme } from "react-native";
 
@@ -26,16 +23,7 @@ export const unstable_settings = {
   initialRouteName: "(tabs)",
 };
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
-SplashScreen.preventAutoHideAsync();
-
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
-    // SỬA LỖI: Chúng ta chỉ cần dùng ...FontAwesome.font
-    ...FontAwesome.font,
-  });
-
   // 1. CẬP NHẬT: Khởi tạo cơ sở dữ liệu (Sync)
   useEffect(() => {
     try {
@@ -48,20 +36,8 @@ export default function RootLayout() {
     }
   }, []); // Chạy 1 lần khi component mount
 
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
-  useEffect(() => {
-    if (error) throw error;
-  }, [error]);
-
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded]);
-
-  if (!loaded) {
-    return null;
-  }
+  // 2. KHÔNG CẦN TẢI FONT NỮA - ĐÃ XÓA useFonts, SplashScreen,
+  // và các useEffect liên quan đến 'loaded' và 'error'
 
   return <RootLayoutNav />;
 }
